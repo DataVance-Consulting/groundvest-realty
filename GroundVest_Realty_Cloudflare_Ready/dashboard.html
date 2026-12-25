@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GroundVest Realty | Founder Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6f3;color:#193e30}
+header{background:#164b36;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0;font-size:20px}
+button{background:#164b36;color:white;border:0;padding:12px 18px;border-radius:6px;cursor:pointer}
+header button{background:#c9a45c;color:#173c2d}
+main{max-width:1100px;margin:35px auto;padding:0 20px}
+h1{font-size:27px}
+.muted{color:#718078}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:25px 0}
+.card,.panel{background:white;padding:22px;border-radius:10px;box-shadow:0 3px 15px #0000000a}
+.card strong{display:block;font-size:30px;margin-top:12px}
+.panel{margin-top:22px}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 16px;border:1px solid #d5ddd7;border-radius:6px;font:inherit}
+textarea{min-height:90px}
+label{font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.property{padding:15px 0;border-bottom:1px solid #e5e9e5}
+.status{color:#a17b36;font-weight:bold}
+#notice{margin:12px 0;color:#a33}
+@media(max-width:600px){.grid{grid-template-columns:1fr}header{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h2>GroundVest Realty</h2>
+  <button id="logout">Sign out</button>
+</header>
+
+<main>
+  <p class="muted">FOUNDER ADMINISTRATION PORTAL</p>
+  <h1>Welcome to your dashboard</h1>
+  <p class="muted">Manage property listings and your real estate portfolio.</p>
+
+  <div class="cards">
+    <div class="card">Total Properties<strong id="total">0</strong></div>
+    <div class="card">Published<strong id="published">0</strong></div>
+    <div class="card">Drafts<strong id="drafts">0</strong></div>
+  </div>
+
+  <section class="panel">
+    <h2>Add a Property</h2>
+    <p class="muted">New properties are saved as drafts initially.</p>
+    <form id="propertyForm">
+      <label>Property title</label>
+      <input id="title" required placeholder="e.g. Luxury 4-bedroom duplex">
+
+      <div class="grid">
+        <div>
+          <label>Location</label>
+          <input id="location" required placeholder="e.g. Lekki, Lagos">
+        </div>
+        <div>
+          <label>Price</label>
+          <input id="price" placeholder="e.g. ₦85,000,000">
+        </div>
+      </div>
+
+      <label>Property type</label>
+      <select id="type">
+        <option value="Residential">Residential</option>
+        <option value="Land">Land</option>
+        <option value="Commercial">Commercial</option>
+        <option value="Short-let">Short-let</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label>Description</label>
+      <textarea id="description" placeholder="Describe the property..."></textarea>
+
+      <label>Property image (optional)</label>
+      <input id="image" type="file" accept="image/jpeg,image/png,image/webp">
+
+      <button type="submit">Save Property</button>
+      <p id="notice" role="status"></p>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Property Listings</h2>
+    <div id="properties">Loading properties...</div>
+  </section>
+</main>
+
+<script>
+const API = "https://groundvest-enquiries-api.ridakinwande08.workers.dev";
+
+async function api(path, options = {}) {
+  const response = await fetch(API + path, {
+    ...options,
+    credentials: "include"
+  });
+  const data = await response.json();
+  if (response.status === 401) {
+    window.location.href = "/admin.html";
+    throw new Error("Your session has expired. Please sign in again.");
+  }
+  if (!response.ok) throw new Error(data.error || "Request failed.");
+  return data;
+}
+
+async function loadProperties() {
+  const data = await api("/admin/properties");
+  const properties = data.properties || [];
+
+  document.getElementById("total").textContent = properties.length;
+  document.getElementById("published").textContent =
+    properties.filter(p => p.status === "published").length;
+  document.getElementById("drafts").textContent =
+    properties.filter(p => p.status === "draft").length;
+
+  const container = document.getElementById("properties");
+
+  if (!properties.length) {
+    container.textContent = "No properties have been added yet.";
+    return;
+  }
+
+  container.innerHTML = properties.map(p => `
+    <div class="property">
+      <strong>${escapeHTML(p.title)}</strong>
+      <p>${escapeHTML(p.location)} · ${escapeHTML(p.price || "Price on request")}</p>
+      <p class="status">${escapeHTML(p.status || "draft").toUpperCase()}</p>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+document.getElementById("propertyForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const notice = document.getElementById("notice");
+  notice.textContent = "Saving property...";
+
+  try {
+    const result = await api("/admin/properties", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        title: document.getElementById("title").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        price: document.getElementById("price").value.trim(),
+        property_type: document.getElementById("type").value,
+        description: document.getElementById("description").value.trim()
+      })
+    });
+
+    const propertyId = result.property?.id || result.id;
+    const file = document.getElementById("image").files[0];
+
+    if (file && propertyId) {
+      const formData = new FormData();
+      formData.append("property_id", propertyId);
+      formData.append("file", file);
+      await api("/admin/properties/images", {
+        method: "POST",
+        body: formData
+      });
+    }
+
+    notice.textContent = "Property saved successfully.";
+    event.target.reset();
+    await loadProperties();
+  } catch (error) {
+    notice.textContent = error.message;
+  }
+});
+
+document.getElementById("logout").addEventListener("click", async () => {
+  try {
+    await api("/admin/logout", {method:"POST"});
+  } catch (error) {
+    console.error(error);
+  }
+  window.location.href = "/admin.html";
+});
+
+async function startDashboard() {
+  try {
+    const session = await api("/admin/me");
+    if (!session.authenticated) {
+      window.location.href = "/admin.html";
+      return;
+    }
+    await loadProperties();
+  } catch (error) {
+    document.getElementById("properties").textContent = error.message;
+  }
+}
+
+startDashboard();
+</script>
+</body>
+</html>
