@@ -76,6 +76,7 @@
           "https://groundvest-enquiries-api.ridakinwande08.workers.dev/admin/login",
           {
             method: "POST",
+            credentials: "include",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               email: document.getElementById("email").value.trim(),
