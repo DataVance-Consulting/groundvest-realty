@@ -87,6 +87,9 @@
         message.textContent = result.message || result.error ||
           (response.ok ? "Login successful." : "Login failed.");
         message.style.color = response.ok ? "green" : "red";
+        if (response.ok) {
+    window.location.href = "https://groundvestgroup.com/admin";
+}
       } catch (error) {
         message.textContent = "Unable to connect. Please try again.";
         message.style.color = "red";
