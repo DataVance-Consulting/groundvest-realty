@@ -134,23 +134,6 @@ async function loadProperties() {
     return;
   }
 
-  async function loadProperties() {
-  const data = await api("/admin/properties");
-  const properties = data.properties || [];
-
-  document.getElementById("total").textContent = properties.length;
-  document.getElementById("published").textContent =
-    properties.filter(p => p.status === "published").length;
-  document.getElementById("drafts").textContent =
-    properties.filter(p => p.status === "draft").length;
-
-  const container = document.getElementById("properties");
-
-  if (!properties.length) {
-    container.textContent = "No properties have been added yet.";
-    return;
-  }
-
   container.innerHTML = properties.map(p => `
     <div class="property">
       <strong>${escapeHTML(p.title)}</strong>
@@ -176,6 +159,7 @@ async function updatePropertyStatus(propertyId, status) {
     });
 
     await loadProperties();
+
     alert(status === "published"
       ? "Property published successfully."
       : "Property unpublished successfully.");
@@ -184,8 +168,6 @@ async function updatePropertyStatus(propertyId, status) {
     alert(error.message);
   }
 }
-}
-
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
