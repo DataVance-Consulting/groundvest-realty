@@ -210,7 +210,6 @@
 }
 
 /* GROUNDVEST OFFICIAL WEBSITE LOGO */
-/* GROUNDVEST OFFICIAL LOGO SIZE */
 .brand img {
   height: 65px;
   width: auto;
@@ -220,4 +219,12 @@
 
 .site-header {
   min-height: 100px;
+}
+
+/* FOOTER OFFICIAL LOGO */
+footer .brand img {
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
 }
