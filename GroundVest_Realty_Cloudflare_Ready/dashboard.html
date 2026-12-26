@@ -206,16 +206,48 @@ function escapeHTML(value) {
   })[char]);
 }
 
+let editingPropertyId = null;
+async function editProperty(propertyId) {
+  try {
+    const result = await api(
+  editingPropertyId ? "/admin/properties/update" : "/admin/properties",
+  {
+    const property = (data.properties || []).find(p => p.id === propertyId);
+
+    if (!property) {
+      alert("Property not found.");
+      return;
+    }
+
+    document.getElementById("title").value = property.title || "";
+    document.getElementById("location").value = property.location || "";
+    document.getElementById("price").value = property.price || "";
+    document.getElementById("type").value = property.property_type || "";
+    document.getElementById("description").value = property.description || "";
+
+    editingPropertyId = propertyId;
+
+    document.getElementById("propertyForm").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+    alert("Could not load property: " + error.message);
+  }
+}
 document.getElementById("propertyForm").addEventListener("submit", async event => {
   event.preventDefault();
   const notice = document.getElementById("notice");
   notice.textContent = "Saving property...";
 
   try {
-    const result = await api("/admin/properties", {
+    const result = await api(
+  editingPropertyId ? "/admin/properties/update" : "/admin/properties",
+  {
       method: "POST",
       headers: {"Content-Type":"application/json"},
       body: JSON.stringify({
+        property_id: editingPropertyId,
         title: document.getElementById("title").value.trim(),
         location: document.getElementById("location").value.trim(),
         price: document.getElementById("price").value.trim(),
@@ -224,7 +256,7 @@ document.getElementById("propertyForm").addEventListener("submit", async event =
       })
     });
 
-    const propertyId = result.property?.id || result.id;
+    const propertyId = editingPropertyId || result.property?.id || result.id;
     const files = Array.from(document.getElementById("image").files);
 
 if (files.length && propertyId) {
@@ -243,6 +275,7 @@ if (files.length && propertyId) {
     notice.textContent = "Property saved successfully.";
     event.target.reset();
     await loadProperties();
+    editingPropertyId = null;
   } catch (error) {
     notice.textContent = error.message;
   }
