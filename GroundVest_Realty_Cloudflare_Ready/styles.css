@@ -126,3 +126,85 @@
   color: var(--muted);
   margin-top: 16px;
 }
+
+/* PROPERTY IMAGE LIGHTBOX */
+.gallery-viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.94);
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-viewer.active {
+  display: flex;
+}
+
+.gallery-viewer img {
+  max-width: 85%;
+  max-height: 82vh;
+  object-fit: contain;
+}
+
+.gallery-clickable {
+  cursor: pointer;
+}
+
+.gallery-close,
+.gallery-nav {
+  position: absolute;
+  border: none;
+  color: white;
+  background: rgba(255,255,255,0.15);
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.gallery-close {
+  top: 20px;
+  right: 25px;
+  font-size: 32px;
+  width: 48px;
+  height: 48px;
+}
+
+.gallery-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 25px;
+  width: 48px;
+  height: 48px;
+}
+
+.gallery-prev {
+  left: 20px;
+}
+
+.gallery-next {
+  right: 20px;
+}
+
+#gallery-counter {
+  position: absolute;
+  bottom: 20px;
+  color: white;
+  font-size: 14px;
+}
+
+@media(max-width:600px) {
+  .gallery-viewer img {
+    max-width: 95%;
+    max-height: 75vh;
+  }
+
+  .gallery-prev {
+    left: 8px;
+  }
+
+  .gallery-next {
+    right: 8px;
+  }
+}
