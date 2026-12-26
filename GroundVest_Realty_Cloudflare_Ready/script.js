@@ -184,3 +184,25 @@ document.addEventListener("keydown", event => {
     document.getElementById("gallery-prev").click();
   }
 });
+
+// MOBILE GALLERY SWIPE GESTURE
+let touchStartX = 0;
+let touchEndX = 0;
+
+galleryViewer.addEventListener("touchstart", event => {
+  touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+galleryViewer.addEventListener("touchend", event => {
+  touchEndX = event.changedTouches[0].screenX;
+
+  const swipeDistance = touchEndX - touchStartX;
+
+  if (Math.abs(swipeDistance) < 50) return;
+
+  if (swipeDistance < 0) {
+    document.getElementById("gallery-next").click();
+  } else {
+    document.getElementById("gallery-prev").click();
+  }
+}, { passive: true });
