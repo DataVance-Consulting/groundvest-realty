@@ -88,8 +88,9 @@
         message.textContent = result.message || result.error ||
           (response.ok ? "Login successful." : "Login failed.");
         message.style.color = response.ok ? "green" : "red";
-        if (response.ok) {
-    window.location.href = "https://groundvestgroup.com/dashboard.html";
+        if (response.ok && result.token) {
+  sessionStorage.setItem("gv_admin_token", result.token);
+  window.location.href = "https://groundvestgroup.com/dashboard.html";
 }
       } catch (error) {
         message.textContent = "Unable to connect. Please try again.";
