@@ -143,6 +143,10 @@ async function loadProperties() {
         onclick="updatePropertyStatus('${escapeHTML(p.id)}', '${p.status === "published" ? "draft" : "published"}')">
         ${p.status === "published" ? "Unpublish" : "Publish"}
       </button>
+      <button type="button" class="status-button"
+  onclick="editProperty('${escapeHTML(p.id)}')">
+  Edit Property
+</button>
       ${(p.images || []).map((image, index) => `
   <div class="admin-image">
     <span>Image ${index + 1}</span>
