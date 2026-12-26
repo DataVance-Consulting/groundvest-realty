@@ -76,10 +76,17 @@ async function loadPublicProperties() {
 
     container.innerHTML = properties.map(property => `
       <article class="property-card">
-        ${property.images && property.images.length ? `<img class="property-image" src="${escapeHTML(property.images[0])}" alt="${escapeHTML(property.title)}" loading="lazy">` : ""}
+        ${property.images && property.images.length ? `
+  <div class="property-gallery">
+    ${property.images.map(image => `
+      <img class="property-image" src="${escapeHTML(image)}" alt="${escapeHTML(property.title)}" loading="lazy">
+    `).join("")}
+  </div>
+` : ""}
 <h3>${escapeHTML(property.title)}</h3>
         <p>${escapeHTML(property.location)}</p>
         <p>${property.price ? "₦" + Number(String(property.price).replace(/[^0-9.]/g, "")).toLocaleString("en-NG") : "Price on request"}</p>
+        ${property.description ? `<p class="property-description">${escapeHTML(property.description).replace(/\n/g, "<br>")}</p>` : ""}
         <p>${escapeHTML(property.property_type || "")}</p>
         <a href="#contact" class="button">Enquire Now</a>
       </article>
