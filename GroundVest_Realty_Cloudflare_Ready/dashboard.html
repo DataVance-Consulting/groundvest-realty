@@ -209,9 +209,7 @@ function escapeHTML(value) {
 let editingPropertyId = null;
 async function editProperty(propertyId) {
   try {
-    const result = await api(
-  editingPropertyId ? "/admin/properties/update" : "/admin/properties",
-  {
+    const data = await api("/admin/properties");
     const property = (data.properties || []).find(p => p.id === propertyId);
 
     if (!property) {
@@ -235,6 +233,7 @@ async function editProperty(propertyId) {
     alert("Could not load property: " + error.message);
   }
 }
+  
 document.getElementById("propertyForm").addEventListener("submit", async event => {
   event.preventDefault();
   const notice = document.getElementById("notice");
