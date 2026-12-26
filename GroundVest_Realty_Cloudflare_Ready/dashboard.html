@@ -94,16 +94,28 @@ label{font-weight:600}
 const API = "https://groundvest-enquiries-api.ridakinwande08.workers.dev";
 
 async function api(path, options = {}) {
+  const token = sessionStorage.getItem("gv_admin_token");
+
+  const headers = new Headers(options.headers || {});
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
+
   const response = await fetch(API + path, {
     ...options,
-    credentials: "include"
+    headers
   });
+
   const data = await response.json();
+
   if (response.status === 401) {
+    sessionStorage.removeItem("gv_admin_token");
     window.location.href = "/admin.html";
     throw new Error("Your session has expired. Please sign in again.");
   }
+
   if (!response.ok) throw new Error(data.error || "Request failed.");
+
   return data;
 }
 
@@ -178,12 +190,15 @@ document.getElementById("propertyForm").addEventListener("submit", async event =
   }
 });
 
+
 document.getElementById("logout").addEventListener("click", async () => {
   try {
     await api("/admin/logout", {method:"POST"});
   } catch (error) {
     console.error(error);
   }
+
+  sessionStorage.removeItem("gv_admin_token");
   window.location.href = "/admin.html";
 });
 
