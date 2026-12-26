@@ -109,10 +109,8 @@ async function api(path, options = {}) {
   const data = await response.json();
 
   if (response.status === 401) {
-    sessionStorage.removeItem("gv_admin_token");
-    window.location.href = "/admin.html";
-    throw new Error("Your session has expired. Please sign in again.");
-  }
+  throw new Error("Authentication failed: API returned 401. Token present: " + !!token);
+}
 
   if (!response.ok) throw new Error(data.error || "Request failed.");
 
