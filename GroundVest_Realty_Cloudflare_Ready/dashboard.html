@@ -47,7 +47,7 @@ label{font-weight:600}
   </div>
 
   <section class="panel">
-    <h2>Add a Property</h2>
+    <h2 id="property-form-title">Add a Property</h2>
     <p class="muted">New properties are saved as drafts initially.</p>
     <form id="propertyForm">
       <label>Property title</label>
@@ -79,7 +79,7 @@ label{font-weight:600}
       <label>Property image (optional)</label>
       <input id="image" type="file" accept="image/jpeg,image/png,image/webp" multiple>
       
-      <button type="submit">Save Property</button>
+      <button type="submit" id="property-submit-button">Save Property</button>
       <p id="notice" role="status"></p>
     </form>
   </section>
@@ -224,6 +224,8 @@ async function editProperty(propertyId) {
     document.getElementById("description").value = property.description || "";
 
     editingPropertyId = propertyId;
+    document.getElementById("property-form-title").textContent = "Edit Property";
+    document.getElementById("property-submit-button").textContent = "Update Property";
 
     document.getElementById("propertyForm").scrollIntoView({
       behavior: "smooth"
@@ -275,6 +277,8 @@ if (files.length && propertyId) {
     event.target.reset();
     await loadProperties();
     editingPropertyId = null;
+    document.getElementById("property-form-title").textContent = "Add a Property";
+    document.getElementById("property-submit-button").textContent = "Save Property";
   } catch (error) {
     notice.textContent = error.message;
   }
