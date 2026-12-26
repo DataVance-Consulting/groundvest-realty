@@ -50,3 +50,54 @@ if (form) {
     }
   });
 }
+
+// LOAD PUBLISHED PROPERTIES
+async function loadPublicProperties() {
+  const container = document.getElementById("portfolio-list");
+  if (!container) return;
+
+  try {
+    const response = await fetch(
+      "https://groundvest-enquiries-api.ridakinwande08.workers.dev/properties"
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error("Unable to load properties.");
+    }
+
+    const properties = result.properties || [];
+
+    if (!properties.length) {
+      container.innerHTML = "<p>No properties are currently available.</p>";
+      return;
+    }
+
+    container.innerHTML = properties.map(property => `
+      <article class="property-card">
+        <h3>${escapeHTML(property.title)}</h3>
+        <p>${escapeHTML(property.location)}</p>
+        <p>${escapeHTML(property.price || "Price on request")}</p>
+        <p>${escapeHTML(property.property_type || "")}</p>
+        <a href="#contact" class="button">Enquire Now</a>
+      </article>
+    `).join("");
+
+  } catch (error) {
+    container.innerHTML = "<p>Property listings are temporarily unavailable.</p>";
+    console.error(error);
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+loadPublicProperties();
