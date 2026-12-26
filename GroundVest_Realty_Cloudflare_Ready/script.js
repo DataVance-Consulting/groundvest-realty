@@ -76,7 +76,8 @@ async function loadPublicProperties() {
 
     container.innerHTML = properties.map(property => `
       <article class="property-card">
-        <h3>${escapeHTML(property.title)}</h3>
+        ${property.image_url ? `<img class="property-image" src="${escapeHTML(property.image_url)}" alt="${escapeHTML(property.title)}" loading="lazy">` : ""}
+<h3>${escapeHTML(property.title)}</h3>
         <p>${escapeHTML(property.location)}</p>
         <p>${property.price ? "₦" + Number(String(property.price).replace(/[^0-9.]/g, "")).toLocaleString("en-NG") : "Price on request"}</p>
         <p>${escapeHTML(property.property_type || "")}</p>
