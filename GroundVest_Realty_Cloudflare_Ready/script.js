@@ -114,3 +114,73 @@ function escapeHTML(value) {
 }
 
 loadPublicProperties();
+
+// PROPERTY IMAGE GALLERY FUNCTIONALITY
+const galleryViewer = document.getElementById("gallery-viewer");
+const galleryMainImage = document.getElementById("gallery-main-image");
+const galleryCounter = document.getElementById("gallery-counter");
+
+let galleryImages = [];
+let galleryIndex = 0;
+
+function showGalleryImage() {
+  galleryMainImage.src = galleryImages[galleryIndex];
+  galleryCounter.textContent =
+    `${galleryIndex + 1} / ${galleryImages.length}`;
+}
+
+document.addEventListener("click", event => {
+  const clickedImage = event.target.closest(".gallery-clickable");
+
+  if (!clickedImage) return;
+
+  const propertyCard = clickedImage.closest(".property-card");
+
+  galleryImages = Array.from(
+    propertyCard.querySelectorAll(".gallery-clickable")
+  ).map(image => image.src);
+
+  galleryIndex = Number(clickedImage.dataset.galleryIndex);
+
+  showGalleryImage();
+  galleryViewer.classList.add("active");
+});
+
+document.getElementById("gallery-close").addEventListener("click", () => {
+  galleryViewer.classList.remove("active");
+});
+
+document.getElementById("gallery-prev").addEventListener("click", () => {
+  galleryIndex =
+    (galleryIndex - 1 + galleryImages.length) % galleryImages.length;
+
+  showGalleryImage();
+});
+
+document.getElementById("gallery-next").addEventListener("click", () => {
+  galleryIndex = (galleryIndex + 1) % galleryImages.length;
+
+  showGalleryImage();
+});
+
+galleryViewer.addEventListener("click", event => {
+  if (event.target === galleryViewer) {
+    galleryViewer.classList.remove("active");
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (!galleryViewer.classList.contains("active")) return;
+
+  if (event.key === "Escape") {
+    galleryViewer.classList.remove("active");
+  }
+
+  if (event.key === "ArrowRight") {
+    document.getElementById("gallery-next").click();
+  }
+
+  if (event.key === "ArrowLeft") {
+    document.getElementById("gallery-prev").click();
+  }
+});
