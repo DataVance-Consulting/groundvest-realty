@@ -78,9 +78,14 @@ async function loadPublicProperties() {
       <article class="property-card">
         ${property.images && property.images.length ? `
   <div class="property-gallery">
-    ${property.images.map(image => `
-      <img class="property-image" src="${escapeHTML(image)}" alt="${escapeHTML(property.title)}" loading="lazy">
-    `).join("")}
+    ${property.images.map((image, index) => `
+  <img class="property-image gallery-clickable"
+    src="${escapeHTML(image)}"
+    alt="${escapeHTML(property.title)}"
+    data-gallery-index="${index}"
+    data-property-title="${escapeHTML(property.title)}"
+    loading="lazy">
+`).join("")}
   </div>
 ` : ""}
 <h3>${escapeHTML(property.title)}</h3>
