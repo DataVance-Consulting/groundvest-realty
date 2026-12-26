@@ -83,3 +83,15 @@
 .property-card .button:hover {
   background: var(--gold);
 }
+
+
+/* PROPERTY LISTING IMAGE */
+.property-image {
+  display: block;
+  width: calc(100% + 60px);
+  height: 220px;
+  margin: -30px -30px 24px;
+  object-fit: cover;
+  border-radius: 7px 7px 0 0;
+  background: #e9eee8;
+}
