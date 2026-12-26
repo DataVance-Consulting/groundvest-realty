@@ -147,6 +147,10 @@ async function loadProperties() {
   onclick="editProperty('${escapeHTML(p.id)}')">
   Edit Property
 </button>
+<button type="button" class="status-button"
+  onclick="deleteProperty('${escapeHTML(p.id)}')">
+  Delete Property
+</button>
       ${(p.images || []).map((image, index) => `
   <div class="admin-image">
     <span>Image ${index + 1}</span>
@@ -198,6 +202,37 @@ async function updatePropertyStatus(propertyId, status) {
 
   } catch (error) {
     alert("Could not delete image: " + error.message);
+  }
+}
+
+  async function deleteProperty(propertyId) {
+  if (!confirm("Are you sure you want to delete this property? This will also delete its images. Customer enquiries will be preserved.")) {
+    return;
+  }
+
+  try {
+    await api("/admin/properties/delete", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        property_id: propertyId
+      })
+    });
+
+    if (editingPropertyId === propertyId) {
+      editingPropertyId = null;
+      document.getElementById("propertyForm").reset();
+      document.getElementById("property-form-title").textContent = "Add a Property";
+      document.getElementById("property-submit-button").textContent = "Save Property";
+    }
+
+    alert("Property deleted successfully.");
+    await loadProperties();
+
+  } catch (error) {
+    alert("Could not delete property: " + error.message);
   }
 }
 function escapeHTML(value) {
