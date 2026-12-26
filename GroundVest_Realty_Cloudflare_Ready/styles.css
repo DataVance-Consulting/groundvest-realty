@@ -212,7 +212,7 @@
 /* GROUNDVEST OFFICIAL WEBSITE LOGO */
 .brand-logo {
   display: block;
-  height: 58px;
+  height: 70px;
   width: auto;
   max-width: 280px;
   object-fit: contain;
@@ -220,7 +220,7 @@
 
 @media(max-width:600px) {
   .brand-logo {
-    height: 46px;
+    height: 54px;
     max-width: 220px;
   }
 }
