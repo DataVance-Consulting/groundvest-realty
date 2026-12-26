@@ -193,17 +193,20 @@ document.getElementById("propertyForm").addEventListener("submit", async event =
     });
 
     const propertyId = result.property?.id || result.id;
-    const file = document.getElementById("image").files[0];
+    const files = Array.from(document.getElementById("image").files);
 
-    if (file && propertyId) {
-      const formData = new FormData();
-      formData.append("property_id", propertyId);
-      formData.append("file", file);
-      await api("/admin/properties/images", {
-        method: "POST",
-        body: formData
-      });
-    }
+if (files.length && propertyId) {
+  for (const file of files) {
+    const formData = new FormData();
+    formData.append("property_id", propertyId);
+    formData.append("file", file);
+
+    await api("/admin/properties/images", {
+      method: "POST",
+      body: formData
+    });
+  }
+}
 
     notice.textContent = "Property saved successfully.";
     event.target.reset();
