@@ -10,3 +10,76 @@
 .website-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 .contact form button:disabled{opacity:.65;cursor:wait}
 #form-feedback{min-height:20px}
+
+
+
+/* GROUN​​DVEST PROPERTY PORTFOLIO */
+.portfolio-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+  justify-content: center;
+  gap: 28px;
+  margin: 55px auto 20px;
+}
+
+.property-card {
+  background: #fff;
+  border: 1px solid #e8e5dc;
+  border-radius: 8px;
+  padding: 30px;
+  text-align: left;
+  box-shadow: 0 8px 28px rgba(23, 61, 53, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.property-card::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: var(--gold);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.property-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 35px rgba(23, 61, 53, 0.12);
+}
+
+.property-card h3 {
+  color: var(--green);
+  font: 26px Georgia, serif;
+  margin: 8px 0 18px;
+}
+
+.property-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 9px 0;
+}
+
+.property-card p:nth-of-type(2) {
+  color: var(--green);
+  font-size: 21px;
+  font-weight: bold;
+  margin: 16px 0;
+}
+
+.property-card .button {
+  display: inline-block;
+  margin-top: 18px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 3px;
+  padding: 13px 22px;
+  font-size: 13px;
+  transition: background 0.2s ease;
+}
+
+.property-card .button:hover {
+  background: var(--gold);
+}
