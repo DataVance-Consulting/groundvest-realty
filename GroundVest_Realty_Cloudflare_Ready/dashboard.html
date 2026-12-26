@@ -134,13 +134,56 @@ async function loadProperties() {
     return;
   }
 
+  async function loadProperties() {
+  const data = await api("/admin/properties");
+  const properties = data.properties || [];
+
+  document.getElementById("total").textContent = properties.length;
+  document.getElementById("published").textContent =
+    properties.filter(p => p.status === "published").length;
+  document.getElementById("drafts").textContent =
+    properties.filter(p => p.status === "draft").length;
+
+  const container = document.getElementById("properties");
+
+  if (!properties.length) {
+    container.textContent = "No properties have been added yet.";
+    return;
+  }
+
   container.innerHTML = properties.map(p => `
     <div class="property">
       <strong>${escapeHTML(p.title)}</strong>
       <p>${escapeHTML(p.location)} · ${escapeHTML(p.price || "Price on request")}</p>
       <p class="status">${escapeHTML(p.status || "draft").toUpperCase()}</p>
+      <button type="button" class="status-button"
+        onclick="updatePropertyStatus('${escapeHTML(p.id)}', '${p.status === "published" ? "draft" : "published"}')">
+        ${p.status === "published" ? "Unpublish" : "Publish"}
+      </button>
     </div>
   `).join("");
+}
+
+async function updatePropertyStatus(propertyId, status) {
+  try {
+    await api("/admin/properties/status", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        property_id: propertyId,
+        status: status
+      })
+    });
+
+    await loadProperties();
+    alert(status === "published"
+      ? "Property published successfully."
+      : "Property unpublished successfully.");
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
 }
 
 function escapeHTML(value) {
