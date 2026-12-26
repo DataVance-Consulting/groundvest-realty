@@ -203,11 +203,14 @@ document.getElementById("logout").addEventListener("click", async () => {
 async function startDashboard() {
   try {
     const session = await api("/admin/me");
-    document.getElementById("properties").textContent =
-  "Session check failed. Response: " + JSON.stringify(session);
-return;
+
+    if (!session.authenticated) {
+      window.location.href = "/admin.html";
+      return;
     }
+
     await loadProperties();
+
   } catch (error) {
     document.getElementById("properties").textContent = error.message;
   }
