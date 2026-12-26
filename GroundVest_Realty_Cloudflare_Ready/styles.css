@@ -95,3 +95,34 @@
   border-radius: 7px 7px 0 0;
   background: #e9eee8;
 }
+
+/* PROPERTY IMAGE GALLERY */
+.property-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  margin: -30px -30px 24px;
+}
+
+.property-gallery .property-image {
+  width: 100%;
+  height: 150px;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 0;
+  background: #e9eee8;
+}
+
+.property-gallery .property-image:first-child {
+  grid-column: span 2;
+  height: 220px;
+}
+
+/* PROPERTY DESCRIPTION */
+.property-description {
+  line-height: 1.7;
+  white-space: normal;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 16px;
+}
