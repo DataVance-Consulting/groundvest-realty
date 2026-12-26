@@ -78,7 +78,7 @@ async function loadPublicProperties() {
       <article class="property-card">
         <h3>${escapeHTML(property.title)}</h3>
         <p>${escapeHTML(property.location)}</p>
-        <p>${escapeHTML(property.price || "Price on request")}</p>
+        <p>${property.price ? "₦" + Number(String(property.price).replace(/[^0-9.]/g, "")).toLocaleString("en-NG") : "Price on request"}</p>
         <p>${escapeHTML(property.property_type || "")}</p>
         <a href="#contact" class="button">Enquire Now</a>
       </article>
